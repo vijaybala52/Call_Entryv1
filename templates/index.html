@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Entry - Ticket System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="dashboard">
+    <header class="header">
+        <h1>Call Entry - Ticket System</h1>
+    </header>
+
+    <!-- Company Select -->
+    <section class="company-select card">
+        <div class="section-header">
+            <h2>Select Company</h2>
+            <div class="btn-row">
+                <button id="btnNewCompany">New Company</button>
+                <button id="btnClear">Clear</button>
+            </div>
+        </div>
+        <label>Company Name</label>
+        <input type="text" id="companySearch" placeholder="Type at least 2 letters...">
+        <div id="companySuggestions" class="suggestions"></div>
+    </section>
+
+    <!-- Company Details -->
+    <section class="company-details card">
+        <h2>Company Details</h2>
+        <div class="grid2">
+            <div><strong>Street:</strong> <span id="cd_street">-</span></div>
+            <div><strong>City:</strong> <span id="cd_city">-</span></div>
+            <div><strong>State:</strong> <span id="cd_state">-</span></div>
+            <div><strong>Pin:</strong> <span id="cd_pin">-</span></div>
+            <div><strong>Route:</strong> <span id="cd_route">-</span></div>
+            <div><strong>Zone:</strong> <span id="cd_zone">-</span></div>
+            <div><strong>Area:</strong> <span id="cd_area">-</span></div>
+            <div><strong>Cluster:</strong> <span id="cd_cluster">-</span></div>
+            <div><strong>Weekly off:</strong> <span id="cd_weekly_off">-</span></div>
+            <div><strong>Working Hrs:</strong> <span id="cd_working_hours">-</span></div>
+            <div><strong>Security:</strong> <span id="cd_security">-</span></div>
+        </div>
+    </section>
+
+    <!-- Machine Summary -->
+    <section class="machine-summary card">
+        <h2>Machines & Tickets (Summary)</h2>
+        <table id="machine-summary-table" class="grid-table">
+            <thead>
+                <tr>
+                    <th>S.No</th><th>Ticket No</th><th>M/C No</th>
+                    <th>Model</th><th>Status</th><th>Start Dt</th><th>End Dt</th><th>Service Type</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <!-- Contacts -->
+    <section class="contacts card">
+        <div class="section-header">
+            <h2>Contact Details</h2>
+            <div class="btn-row">
+                <button id="btnNewContact">New Contact</button>
+                <button id="btnNewTicket">New Ticket</button>
+                <button id="btnRepeat">Repeat</button>
+            </div>
+        </div>
+        <table id="contact-details" class="grid-table">
+            <thead>
+                <tr>
+                    <th>S.No</th><th>Contact Person</th><th>Contact No</th><th>Email</th><th>Designation</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <!-- Tickets -->
+    <section class="tickets card">
+        <div class="section-header">
+            <div class="left-buttons">
+                <button id="btnDoneClose">Done/Close</button>
+            </div>
+            <h2>Tickets</h2>
+            <div class="right-buttons">
+                <button id="btnSaveTicket">Save</button>
+            </div>
+        </div>
+        <table id="ticket-table" class="grid-table">
+            <thead>
+                <tr>
+                    <th>Ticket</th><th>Date</th><th>Start Time</th><th>End Time</th>
+                    <th>Log By</th><th>Customer Name</th><th>Fault/Issues</th><th>Priority</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div class="bottom-right">
+            <button id="btnToWorkDone">To Work Done</button>
+        </div>
+    </section>
+</div>
+
+<!-- New Contact Modal -->
+<div id="modalContact" class="modal hidden">
+    <div class="modal-content">
+        <h2>New Contact</h2>
+        <label>Name <input type="text" id="nc_name" required></label>
+        <label>Phone <input type="text" id="nc_phone"></label>
+        <label>Email <input type="text" id="nc_email"></label>
+        <label>Designation <input type="text" id="nc_desig"></label>
+        <div class="modal-actions">
+            <button id="nc_save">Save</button>
+            <button id="nc_cancel">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<!-- New Company Modal -->
+<div id="modalCompany" class="modal hidden">
+    <div class="modal-content">
+        <h2>New Company (Coming Soon)</h2>
+        <p>Full company creation form will be added later.</p>
+        <button id="nc_company_close">Close</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

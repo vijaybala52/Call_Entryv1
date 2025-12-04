@@ -1,0 +1,252 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #333;
+    font-size: 14px;
+}
+
+.dashboard {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1.3fr 2.2fr;
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+        "header header"
+        "company-select company-details"
+        "machine-summary machine-summary"
+        "contacts contacts"
+        "tickets tickets";
+    gap: 20px;
+}
+
+.header { grid-area: header; }
+.company-select { grid-area: company-select; }
+.company-details { grid-area: company-details; }
+.machine-summary { grid-area: machine-summary; }
+.contacts { grid-area: contacts; }
+.tickets { grid-area: tickets; }
+
+.header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 { margin: 0; font-size: 28px; font-weight: 600; }
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+h2 { margin: 0 0 10px 0; color: #2c3e50; font-size: 18px; font-weight: 600; }
+
+.btn-row { display: flex; gap: 10px; }
+button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.company-select input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.company-select input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.suggestions {
+    margin-top: 8px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    background: white;
+    max-height: 200px;
+    overflow-y: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.suggestions div {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s ease;
+}
+
+.suggestions div:hover, .suggestions div.selected {
+    background: #667eea;
+    color: white;
+}
+
+.suggestions div:last-child { border-bottom: none; }
+
+.grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    font-size: 14px;
+}
+
+.grid2 div { padding: 8px 0; }
+.grid2 strong { color: #2c3e50; font-weight: 600; }
+
+.grid-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.grid-table th, .grid-table td {
+    border: 1px solid #e0e0e0;
+    padding: 10px 12px;
+    text-align: left;
+}
+
+.grid-table thead th {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.grid-table tbody tr:nth-child(even) { background: #f8f9fa; }
+.grid-table tbody tr:hover { background: #e3f2fd !important; }
+
+#contact-details tbody tr.selected {
+    background: #fff3cd !important;
+    border-left: 4px solid #ffc107;
+}
+
+.link-cell {
+    color: #667eea;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.link-cell:hover { text-decoration: underline; }
+
+.left-buttons, .right-buttons { display: flex; gap: 10px; }
+.bottom-right { 
+    display: flex; 
+    justify-content: flex-end; 
+    margin-top: 15px; 
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    min-width: 400px;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+    from { opacity: 0; transform: translateY(-50px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-content h2 {
+    margin: 0 0 20px 0;
+    color: #2c3e50;
+    font-size: 22px;
+}
+
+.modal-content label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 500;
+    color: #555;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.modal-content input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "header"
+            "company-select"
+            "company-details"
+            "machine-summary"
+            "contacts"
+            "tickets";
+        padding: 10px;
+    }
+    
+    .grid2 { grid-template-columns: 1fr; }
+    .modal-content { min-width: 90vw; margin: 20px; padding: 20px; }
+}
